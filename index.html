@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>BusinessCore — Gestão integrada e inteligência financeira para o seu negócio</title>
+<meta name="description" content="Unifique vendas, estoque, despesas e fluxo de caixa em um único painel. Descubra quanto o seu negócio realmente lucra com o BusinessCore." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  /* ===================== BASE ===================== */
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --navy:#0B1120;
+    --navy-2:#111a2e;
+    --ink:#0F172A;
+    --muted:#64748B;
+    --muted-2:#94A3B8;
+    --line:#E6EAF2;
+    --bg:#FFFFFF;
+    --bg-soft:#F7F9FC;
+    --brand:#4F46E5;
+    --brand-2:#6366F1;
+    --brand-soft:#EEF0FF;
+    --accent:#10B981;
+    --accent-2:#34D399;
+    --accent-soft:#E7FBF3;
+    --danger:#EF4444;
+    --radius:18px;
+    --radius-sm:12px;
+    --shadow:0 16px 40px -18px rgba(15,23,42,.20);
+    --shadow-lg:0 30px 70px -30px rgba(15,23,42,.30);
+    --max:1180px;
+  }
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,-apple-system,sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  a{text-decoration:none;color:inherit}
+  img{max-width:100%;display:block}
+  ul{list-style:none}
+  .container{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--brand);background:var(--brand-soft);
+    padding:7px 14px;border-radius:999px;
+  }
+  .eyebrow.dot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px rgba(79,70,229,.15)}
+  h1,h2,h3,h4{line-height:1.15;letter-spacing:-.02em;font-weight:800}
+  .section{padding:96px 0}
+  .section-head{max-width:720px;margin:0 auto 56px;text-align:center}
+  .section-head h2{font-size:clamp(28px,4vw,44px);margin:18px 0 16px}
+  .section-head p{color:var(--muted);font-size:18px}
+  .grad-text{background:linear-gradient(100deg,#818CF8,#34D399);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+  /* ===================== BUTTONS ===================== */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    font-weight:700;font-size:15px;padding:14px 26px;border-radius:12px;
+    border:1px solid transparent;cursor:pointer;transition:.25s ease;white-space:nowrap;
+  }
+  .btn svg{width:18px;height:18px}
+  .btn-primary{background:linear-gradient(120deg,var(--brand),#7C3AED);color:#fff;box-shadow:0 12px 26px -12px rgba(79,70,229,.7)}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 18px 34px -12px rgba(79,70,229,.8)}
+  .btn-accent{background:linear-gradient(120deg,var(--accent),#059669);color:#fff;box-shadow:0 12px 26px -12px rgba(16,185,129,.7)}
+  .btn-accent:hover{transform:translateY(-2px)}
+  .btn-ghost{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.18)}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+  .btn-outline{background:#fff;color:var(--ink);border-color:var(--line);box-shadow:0 1px 2px rgba(15,23,42,.04)}
+  .btn-outline:hover{border-color:#C7D0E0;transform:translateY(-1px)}
+  .btn-lg{padding:17px 34px;font-size:16px}
+  .btn-block{width:100%}
+
+  /* ===================== NAV ===================== */
+  header.nav{
+    position:fixed;top:0;left:0;right:0;z-index:1000;
+    transition:.3s ease;padding:16px 0;
+  }
+  header.nav.scrolled{
+    background:rgba(255,255,255,.85);backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);padding:10px 0;
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:20px;letter-spacing:-.03em;color:#fff;transition:.3s}
+  .nav.scrolled .logo{color:var(--ink)}
+  .logo-mark{
+    width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+    background:linear-gradient(135deg,var(--brand),var(--accent));
+    box-shadow:0 6px 16px -6px rgba(79,70,229,.7);
+  }
+  .logo-mark svg{width:20px;height:20px;stroke:#fff}
+  .nav-links{display:flex;align-items:center;gap:34px}
+  .nav-links a{font-size:14.5px;font-weight:600;color:rgba(255,255,255,.78);transition:.2s}
+  .nav-links a:hover{color:#fff}
+  .nav.scrolled .nav-links a{color:var(--muted)}
+  .nav.scrolled .nav-links a:hover{color:var(--ink)}
+  .nav-cta{display:flex;align-items:center;gap:12px}
+  .nav-cta .btn{padding:10px 20px;font-size:14px}
+  .burger{display:none;background:none;border:0;cursor:pointer;padding:8px}
+  .burger span{display:block;width:24px;height:2px;background:#fff;margin:5px 0;transition:.3s;border-radius:2px}
+  .nav.scrolled .burger span{background:var(--ink)}
+  .mobile-menu{
+    display:none;position:fixed;inset:0;z-index:999;background:var(--navy);
+    padding:100px 24px 40px;flex-direction:column;gap:6px;
+  }
+  .mobile-menu.open{display:flex}
+  .mobile-menu a{color:#fff;font-size:19px;font-weight:700;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+  .mobile-menu .btn{margin-top:24px}
+
+  /* ===================== HERO ===================== */
+  .hero{
+    position:relative;background:var(--navy);color:#fff;
+    padding:150px 0 90px;overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background:
+      radial-gradient(700px 500px at 12% 0%,rgba(99,102,241,.35),transparent 60%),
+      radial-gradient(800px 500px at 90% 10%,rgba(16,185,129,.22),transparent 60%),
+      radial-gradient(600px 400px at 60% 100%,rgba(124,58,237,.25),transparent 60%);
+  }
+  .hero::after{
+    content:"";position:absolute;inset:0;opacity:.35;
+    background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),
+                     linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);
+    background-size:56px 56px;
+    mask-image:radial-gradient(ellipse 80% 60% at 50% 30%,#000 40%,transparent 100%);
+  }
+  .hero .container{position:relative;z-index:2}
+  .hero-badge{
+    display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;
+    background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);
+    font-size:13.5px;font-weight:600;color:rgba(255,255,255,.85);margin-bottom:26px;
+  }
+  .hero-badge .pulse{width:8px;height:8px;border-radius:50%;background:var(--accent-2);box-shadow:0 0 0 0 rgba(52,211,153,.7);animation:pulse 2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}70%{box-shadow:0 0 0 10px rgba(52,211,153,0)}100%{box-shadow:0 0 0 0 rgba(52,211,153,0)}}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+  .hero h1{font-size:clamp(36px,5vw,60px);letter-spacing:-.035em;line-height:1.05}
+  .hero h1 .hl{color:var(--accent-2)}
+  .hero p.lead{margin:24px 0 34px;font-size:18px;color:rgba(255,255,255,.72);max-width:520px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:26px}
+  .hero-trust{display:flex;flex-wrap:wrap;gap:22px;font-size:13.5px;color:rgba(255,255,255,.55);font-weight:500}
+  .hero-trust span{display:flex;align-items:center;gap:7px}
+  .hero-trust svg{width:16px;height:16px;stroke:var(--accent-2)}
+
+  /* ===================== DASHBOARD MOCK ===================== */
+  .mock{
+    position:relative;background:linear-gradient(180deg,#fff,#F4F7FC);
+    border-radius:20px;padding:14px;box-shadow:var(--shadow-lg);
+    border:1px solid rgba(255,255,255,.15);
+    transform:perspective(1400px) rotateY(-7deg) rotateX(3deg);
+    transition:.6s ease;
+  }
+  .mock:hover{transform:perspective(1400px) rotateY(0) rotateX(0)}
+  .mock-window{background:#fff;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .mock-top{display:flex;align-items:center;gap:7px;padding:11px 14px;border-bottom:1px solid var(--line);background:#FAFBFE}
+  .mock-top i{width:9px;height:9px;border-radius:50%;background:#E2E8F0;display:block}
+  .mock-top i:nth-child(1){background:#FCA5A5}
+  .mock-top i:nth-child(2){background:#FCD34D}
+  .mock-top i:nth-child(3){background:#6EE7B7}
+  .mock-top .url{margin-left:10px;font-size:10px;color:var(--muted-2);background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 10px;font-weight:500}
+  .mock-body{padding:16px;display:grid;gap:12px;background:#FBFCFE}
+  .mock-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .kpi{background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px 12px}
+  .kpi small{font-size:9.5px;color:var(--muted-2);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+  .kpi b{display:block;font-size:15px;font-weight:800;letter-spacing:-.02em;margin:3px 0 4px}
+  .kpi em{font-size:9.5px;font-style:normal;font-weight:700;padding:1px 6px;border-radius:5px}
+  .kpi em.up{color:#059669;background:var(--accent-soft)}
+  .kpi em.down{color:#DC2626;background:#FEE2E2}
+  .mock-chart{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px}
+  .mock-chart-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .mock-chart-head b{font-size:11px;font-weight:700}
+  .mock-chart-head span{font-size:9px;color:var(--muted-2)}
+  .bars{display:flex;align-items:flex-end;gap:9px;height:96px}
+  .bars .bar{flex:1;border-radius:4px 4px 2px 2px;background:linear-gradient(180deg,#A5B4FC,#6366F1);position:relative;animation:grow 1.2s ease both}
+  .bars .bar.hi{background:linear-gradient(180deg,#6EE7B7,#10B981)}
+  @keyframes grow{from{height:0}to{height:var(--h)}}
+  .mock-list{background:#fff;border:1px solid var(--line);border-radius:10px;padding:6px 4px}
+  .mock-row{display:flex;align-items:center;gap:9px;padding:7px 9px;border-bottom:1px solid #F1F5F9;font-size:10px}
+  .mock-row:last-child{border:0}
+  .mock-row .dot{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:9px;font-weight:800;flex-shrink:0}
+  .mock-row .nm{flex:1;font-weight:600;color:#334155}
+  .mock-row .vl{font-weight:800}
+  .mock-row .vl.pos{color:#059669}
+  .mock-row .vl.neg{color:#DC2626}
+  .float-card{
+    position:absolute;background:#fff;border-radius:12px;padding:11px 14px;
+    box-shadow:0 20px 40px -16px rgba(15,23,42,.35);border:1px solid var(--line);
+    display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;z-index:3;
+    animation:floaty 5s ease-in-out infinite;
+  }
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  .float-card .fc-ic{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;flex-shrink:0}
+  .float-card small{display:block;font-size:9.5px;color:var(--muted-2);font-weight:600}
+  .float-1{top:-16px;right:-18px;animation-delay:.2s}
+  .float-2{bottom:-18px;left:-24px;animation-delay:1.4s}
+
+  /* ===================== LOGOS ===================== */
+  .logos{padding:44px 0;border-bottom:1px solid var(--line);background:var(--bg)}
+  .logos p{text-align:center;font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted-2);margin-bottom:26px}
+  .logos-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:48px;opacity:.6}
+  .logos-row div{font-weight:800;font-size:19px;letter-spacing:-.03em;color:#475569;display:flex;align-items:center;gap:8px}
+
+  /* ===================== PROBLEM ===================== */
+  .problem{background:var(--bg-soft)}
+  .problem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .p-card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:28px;transition:.3s;position:relative;overflow:hidden;
+  }
+  .p-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+  .p-card .ic{
+    width:48px;height:48px;border-radius:12px;display:grid;place-items:center;margin-bottom:18px;
+    background:#FEF2F2;color:var(--danger);
+  }
+  .p-card .ic svg{width:24px;height:24px}
+  .p-card h4{font-size:16.5px;margin-bottom:8px}
+  .p-card p{font-size:14px;color:var(--muted)}
+
+  /* ===================== FEATURES ===================== */
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .f-card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:30px;transition:.3s;position:relative;
+  }
+  .f-card:hover{border-color:#C7D2FE;box-shadow:var(--shadow);transform:translateY(-4px)}
+  .f-card .ic{
+    width:52px;height:52px;border-radius:14px;display:grid;place-items:center;margin-bottom:20px;
+    background:linear-gradient(135deg,var(--brand-soft),#F5F3FF);color:var(--brand);
+    border:1px solid #E0E7FF;
+  }
+  .f-card .ic svg{width:25px;height:25px}
+  .f-card h3{font-size:18px;margin-bottom:9px}
+  .f-card p{font-size:14.5px;color:var(--muted)}
+  .f-card .tag{
+    position:absolute;top:24px;right:24px;font-size:10.5px;font-weight:800;
+    text-transform:uppercase;letter-spacing:.06em;color:var(--accent);
+    background:var(--accent-soft);padding:3px 9px;border-radius:6px;
+  }
+  .f-card.featured{
+    background:linear-gradient(160deg,#0B1120,#1E1B4B);color:#fff;border-color:transparent;
+  }
+  .f-card.featured h3{color:#fff}
+  .f-card.featured p{color:rgba(255,255,255,.65)}
+  .f-card.featured .ic{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.12);color:var(--accent-2)}
+
+  /* ===================== SHOWCASE ===================== */
+  .showcase{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+  .showcase::before{content:"";position:absolute;inset:0;background:radial-gradient(800px 500px at 80% 20%,rgba(79,70,229,.3),transparent 60%),radial-gradient(600px 400px at 10% 90%,rgba(16,185,129,.16),transparent 60%)}
+  .showcase .container{position:relative;z-index:2}
+  .showcase-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+  .showcase h2{font-size:clamp(28px,4vw,42px);margin-bottom:18px}
+  .showcase p.sub{color:rgba(255,255,255,.68);font-size:17px;margin-bottom:34px}
+  .check-list{display:grid;gap:18px}
+  .check-list li{display:flex;gap:14px;align-items:flex-start}
+  .check-list .ck{
+    width:26px;height:26px;border-radius:8px;flex-shrink:0;display:grid;place-items:center;
+    background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.35);
+  }
+  .check-list .ck svg{width:15px;height:15px;stroke:var(--accent-2)}
+  .check-list b{display:block;font-size:15.5px;font-weight:700;margin-bottom:2px}
+  .check-list span{font-size:14px;color:rgba(255,255,255,.6)}
+  .showcase-visual{position:relative}
+  .sc-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:26px;backdrop-filter:blur(6px)}
+  .sc-card h5{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:rgba(255,255,255,.5);margin-bottom:20px;font-weight:700}
+  .sc-row{display:flex;align-items:center;justify-content:space-between;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.07);font-size:14px}
+  .sc-row:last-child{border:0}
+  .sc-row .lbl{display:flex;align-items:center;gap:10px;color:rgba(255,255,255,.75);font-weight:500}
+  .sc-row .lbl i{width:8px;height:8px;border-radius:50%;background:var(--brand-2);display:block}
+  .sc-row .lbl i.g{background:var(--accent-2)}
+  .sc-row .lbl i.o{background:#F59E0B}
+  .sc-row .val{font-weight:800}
+  .sc-total{margin-top:18px;padding:16px;border-radius:12px;background:linear-gradient(120deg,rgba(16,185,129,.18),rgba(79,70,229,.18));border:1px solid rgba(255,255,255,.1);display:flex;justify-content:space-between;align-items:center}
+  .sc-total span{font-size:13px;color:rgba(255,255,255,.7);font-weight:600}
+  .sc-total b{font-size:24px;color:var(--accent-2);letter-spacing:-.03em}
+
+  /* ===================== STATS ===================== */
+  .stats{padding:70px 0;background:var(--bg)}
+  .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;text-align:center}
+  .stat b{display:block;font-size:clamp(30px,4vw,44px);font-weight:900;letter-spacing:-.04em;background:linear-gradient(120deg,var(--brand),var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat span{font-size:14px;color:var(--muted);font-weight:600}
+
+  /* ===================== TESTIMONIALS ===================== */
+  .testi{background:var(--bg-soft)}
+  .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .t-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:30px;display:flex;flex-direction:column;gap:18px;transition:.3s}
+  .t-card:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
+  .stars{display:flex;gap:3px;color:#F59E0B}
+  .stars svg{width:17px;height:17px;fill:currentColor}
+  .t-card p{font-size:15px;color:#334155;flex:1}
+  .t-author{display:flex;align-items:center;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
+  .avatar{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;font-size:15px;flex-shrink:0}
+  .t-author b{display:block;font-size:14px}
+  .t-author span{font-size:12.5px;color:var(--muted)}
+
+  /* ===================== PRICING ===================== */
+  .toggle-wrap{display:flex;align-items:center;justify-content:center;gap:14px;margin-bottom:48px}
+  .toggle-wrap span{font-size:14.5px;font-weight:600;color:var(--muted)}
+  .toggle-wrap span.active{color:var(--ink)}
+  .switch{width:56px;height:30px;border-radius:999px;background:var(--line);position:relative;cursor:pointer;transition:.3s;border:0}
+  .switch.on{background:var(--brand)}
+  .switch::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.3s;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+  .switch.on::after{left:29px}
+  .save-badge{font-size:12px;font-weight:800;color:var(--accent);background:var(--accent-soft);padding:4px 10px;border-radius:999px}
+  .pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;align-items:stretch}
+  .plan{
+    background:#fff;border:1px solid var(--line);border-radius:20px;padding:34px 30px;
+    display:flex;flex-direction:column;transition:.3s;position:relative;
+  }
+  .plan:hover{box-shadow:var(--shadow);transform:translateY(-4px)}
+  .plan.pop{
+    border-color:transparent;color:#fff;
+    background:linear-gradient(165deg,#0B1120,#1E1B4B 60%,#312E81);
+    box-shadow:var(--shadow-lg);transform:scale(1.03);
+  }
+  .plan.pop:hover{transform:scale(1.03) translateY(-4px)}
+  .plan .pop-badge{
+    position:absolute;top:-14px;left:50%;transform:translateX(-50%);
+    background:linear-gradient(120deg,var(--accent),#059669);color:#fff;
+    font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+    padding:6px 16px;border-radius:999px;white-space:nowrap;
+    box-shadow:0 8px 20px -8px rgba(16,185,129,.8);
+  }
+  .plan h3{font-size:19px;margin-bottom:6px}
+  .plan .desc{font-size:13.5px;color:var(--muted);margin-bottom:22px;min-height:40px}
+  .plan.pop .desc{color:rgba(255,255,255,.6)}
+  .price{display:flex;align-items:flex-end;gap:4px;margin-bottom:6px}
+  .price .cur{font-size:16px;font-weight:700;margin-bottom:6px}
+  .price .num{font-size:46px;font-weight:900;letter-spacing:-.04em;line-height:1}
+  .price .per{font-size:13.5px;color:var(--muted);margin-bottom:8px}
+  .plan.pop .price .per{color:rgba(255,255,255,.55)}
+  .plan .billed{font-size:12.5px;color:var(--muted-2);margin-bottom:24px;min-height:18px}
+  .plan.pop .billed{color:rgba(255,255,255,.45)}
+  .plan ul{display:grid;gap:12px;margin:24px 0 30px;flex:1}
+  .plan li{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:#334155}
+  .plan.pop li{color:rgba(255,255,255,.8)}
+  .plan li svg{width:18px;height:18px;flex-shrink:0;margin-top:2px;stroke:var(--accent)}
+  .plan li.off{opacity:.45}
+  .plan li.off svg{stroke:var(--muted-2)}
+  .pricing-note{text-align:center;margin-top:32px;font-size:13.5px;color:var(--muted);display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap}
+  .pricing-note svg{width:16px;height:16px;stroke:var(--accent)}
+
+  /* ===================== FAQ ===================== */
+  .faq{background:var(--bg-soft)}
+  .faq-grid{max-width:820px;margin:0 auto;display:grid;gap:12px}
+  .faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:.3s}
+  .faq-item.open{border-color:#C7D2FE;box-shadow:var(--shadow)}
+  .faq-q{
+    width:100%;background:none;border:0;text-align:left;cursor:pointer;
+    padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;
+    font-size:16px;font-weight:700;color:var(--ink);font-family:inherit;
+  }
+  .faq-q .plus{width:28px;height:28px;border-radius:8px;flex-shrink:0;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand);transition:.3s}
+  .faq-item.open .plus{background:var(--brand);color:#fff;transform:rotate(45deg)}
+  .faq-q .plus svg{width:16px;height:16px}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease}
+  .faq-a p{padding:0 26px 24px;color:var(--muted);font-size:15px}
+
+  /* ===================== CTA ===================== */
+  .cta{padding:96px 0;background:var(--bg)}
+  .cta-box{
+    background:linear-gradient(135deg,#0B1120,#1E1B4B 55%,#4338CA);
+    border-radius:28px;padding:70px 40px;text-align:center;color:#fff;position:relative;overflow:hidden;
+  }
+  .cta-box::before{content:"";position:absolute;inset:0;background:radial-gradient(600px 300px at 20% 0%,rgba(16,185,129,.25),transparent 60%),radial-gradient(600px 300px at 90% 100%,rgba(99,102,241,.4),transparent 60%)}
+  .cta-box > *{position:relative;z-index:2}
+  .cta-box h2{font-size:clamp(28px,4vw,44px);margin-bottom:16px}
+  .cta-box p{color:rgba(255,255,255,.72);font-size:17px;max-width:560px;margin:0 auto 34px}
+  .cta-actions{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-bottom:22px}
+  .cta-trust{display:flex;flex-wrap:wrap;gap:26px;justify-content:center;font-size:13.5px;color:rgba(255,255,255,.55);font-weight:500}
+  .cta-trust span{display:flex;align-items:center;gap:7px}
+  .cta-trust svg{width:16px;height:16px;stroke:var(--accent-2)}
+
+  /* ===================== FOOTER ===================== */
+  footer{background:var(--navy);color:rgba(255,255,255,.65);padding:64px 0 32px}
+  .foot-grid{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;margin-bottom:48px}
+  .foot-brand .logo{color:#fff;margin-bottom:16px}
+  .foot-brand p{font-size:14px;color:rgba(255,255,255,.5);max-width:280px;margin-bottom:22px}
+  .socials{display:flex;gap:10px}
+  .socials a{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);transition:.2s}
+  .socials a:hover{background:rgba(255,255,255,.14);transform:translateY(-2px)}
+  .socials svg{width:17px;height:17px;stroke:#fff}
+  footer h5{color:#fff;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;margin-bottom:18px}
+  footer ul{display:grid;gap:11px}
+  footer ul a{font-size:14px;transition:.2s}
+  footer ul a:hover{color:#fff}
+  .foot-bottom{border-top:1px solid rgba(255,255,255,.08);padding-top:28px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;font-size:13px;color:rgba(255,255,255,.4)}
+  .foot-bottom .links{display:flex;gap:22px;flex-wrap:wrap}
+
+  /* ===================== REVEAL ===================== */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+
+  /* ===================== RESPONSIVE ===================== */
+  @media(max-width:1024px){
+    .hero-grid{grid-template-columns:1fr;gap:56px}
+    .mock{transform:none;max-width:560px;margin:0 auto}
+    .float-1{right:0}.float-2{left:0}
+    .showcase-grid{grid-template-columns:1fr;gap:48px}
+    .feat-grid{grid-template-columns:repeat(2,1fr)}
+    .problem-grid{grid-template-columns:1fr}
+    .testi-grid{grid-template-columns:1fr}
+    .pricing-grid{grid-template-columns:1fr;max-width:460px;margin:0 auto}
+    .plan.pop{transform:none}
+    .plan.pop:hover{transform:translateY(-4px)}
+    .stats-grid{grid-template-columns:repeat(2,1fr);gap:36px}
+    .foot-grid{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:820px){
+    .nav-links,.nav-cta .btn-outline{display:none}
+    .burger{display:block}
+    .section{padding:72px 0}
+    .hero{padding:120px 0 72px}
+    .feat-grid{grid-template-columns:1fr}
+    .section-head p{font-size:16px}
+    .cta-box{padding:52px 24px}
+    .foot-grid{grid-template-columns:1fr;gap:32px}
+    .foot-bottom{flex-direction:column;text-align:center}
+  }
+  @media(max-width:520px){
+    .hero-actions .btn,.cta-actions .btn{width:100%}
+    .logos-row{gap:28px}
+    .logos-row div{font-size:16px}
+    .nav-cta .btn{padding:9px 16px;font-size:13px}
+    .mock-kpis{grid-template-columns:1fr 1fr}
+    .float-card{display:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- ===================== NAV ===================== -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#" class="logo" aria-label="BusinessCore">
+      <span class="logo-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+      </span>
+      BusinessCore
+    </a>
+    <nav class="nav-links">
+      <a href="#recursos">Recursos</a>
+      <a href="#diferenciais">Diferenciais</a>
+      <a href="#planos">Planos</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="#planos" class="btn btn-outline">Entrar</a>
+      <a href="#cta" class="btn btn-accent">Teste grátis</a>
+    </div>
+    <button class="burger" id="burger" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#recursos">Recursos</a>
+  <a href="#diferenciais">Diferenciais</a>
+  <a href="#planos">Planos</a>
+  <a href="#faq">Dúvidas</a>
+  <a href="#cta" class="btn btn-accent btn-lg">Começar teste grátis</a>
+</div>
+
+<main>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero">
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge"><span class="pulse"></span> Mais de 12.000 empresas já organizam o caixa com o BusinessCore</div>
+        <h1>Pare de adivinhar.<br><span class="hl">Saiba exatamente</span> quanto o seu negócio lucra.</h1>
+        <p class="lead">Vendas, estoque, despesas e fluxo de caixa em um único painel. O BusinessCore transforma os números do seu dia a dia em uma visão clara de lucro, custo e oportunidade.</p>
+        <div class="hero-actions">
+          <a href="#cta" class="btn btn-accent btn-lg">
+            Começar teste grátis
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <a href="#recursos" class="btn btn-ghost btn-lg">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8l6 4-6 4V8z" fill="currentColor" stroke="none"/></svg>
+            Ver demonstração
+          </a>
+        </div>
+        <div class="hero-trust">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> 14 dias grátis</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Sem cartão de crédito</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Configuração em 5 minutos</span>
+        </div>
+      </div>
+
+      <!-- Dashboard mockup -->
+      <div class="mock">
+        <div class="float-card float-1">
+          <div class="fc-ic" style="background:var(--accent-soft)">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#059669" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M21 7v5h-5"/></svg>
+          </div>
+          <div><small>Lucro líquido</small>+ 38,2% este mês</div>
+        </div>
+        <div class="float-card float-2">
+          <div class="fc-ic" style="background:#FEF3C7">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="#D97706" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2 18a2 2 0 001.7 3h16.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+          </div>
+          <div><small>Alerta inteligente</small>3 produtos com margem baixa</div>
+        </div>
+
+        <div class="mock-window">
+          <div class="mock-top">
+            <i></i><i></i><i></i>
+            <span class="url">app.businesscore.com.br/dashboard</span>
+          </div>
+          <div class="mock-body">
+            <div class="mock-kpis">
+              <div class="kpi"><small>Faturamento</small><b>R$ 84.320</b><em class="up">▲ 12,4%</em></div>
+              <div class="kpi"><small>Lucro bruto</small><b>R$ 31.870</b><em class="up">▲ 8,1%</em></div>
+              <div class="kpi"><small>Despesas</small><b>R$ 19.440</b><em class="down">▼ 3,2%</em></div>
+            </div>
+            <div class="mock-chart">
+              <div class="mock-chart-head"><b>Receitas x Despesas</b><span>Últimos 6 meses</span></div>
+              <div class="bars">
+                <div class="bar" style="--h:58%"></div>
+                <div class="bar" style="--h:74%"></div>
+                <div class="bar" style="--h:52%"></div>
+                <div class="bar" style="--h:88%"></div>
+                <div class="bar hi" style="--h:100%"></div>
+                <div class="bar" style="--h:79%"></div>
+              </div>
+            </div>
+            <div class="mock-list">
+              <div class="mock-row"><span class="dot" style="background:#DCFCE7;color:#059669">V</span><span class="nm">Venda #2041 · Loja Centro</span><span class="vl pos">+ R$ 1.240</span></div>
+              <div class="mock-row"><span class="dot" style="background:#FEE2E2;color:#DC2626">D</span><span class="nm">Fornecedor · Distribuidora Alfa</span><span class="vl neg">− R$ 890</span></div>
+              <div class="mock-row"><span class="dot" style="background:#E0E7FF;color:#4F46E5">C</span><span class="nm">Recebimento · Cliente Beta Ltda</span><span class="vl pos">+ R$ 2.100</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== LOGOS ===================== -->
+<section class="logos">
+  <div class="container">
+    <p>Utilizado por negócios que crescem todos os dias</p>
+    <div class="logos-row">
+      <div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/></svg> Varejo+</div>
+      <div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/></svg> Grupo Lume</div>
+      <div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12l9-9 9 9-9 9z"/></svg> Studio Prisma</div>
+      <div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg> Mercado Uno</div>
+      <div><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="16" rx="8"/></svg> Café Aurora</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROBLEM ===================== -->
+<section class="section problem">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow dot">Reconhece isso?</span>
+      <h2>Gerenciar o negócio em 5 ferramentas diferentes não é gestão. É adivinhação.</h2>
+      <p>Planilhas, cadernos, aplicativos de banco e sistemas soltos. Quando os números não conversam entre si, o lucro real desaparece.</p>
+    </div>
+    <div class="problem-grid">
+      <div class="p-card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2 18a2 2 0 001.7 3h16.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg></div>
+        <h4>Você vende bem, mas não sabe se lucra</h4>
+        <p>Faturamento alto esconde custos que você não enxerga. Sem a conta fechada, decisões viram chute.</p>
+      </div>
+      <div class="p-card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-6.2-8.6"/><path d="M21 3v6h-6"/></svg></div>
+        <h4>Retrabalho e informações duplicadas</h4>
+        <p>Registrar a mesma venda em dois lugares consome tempo e gera divergências que custam caro no fechamento.</p>
+      </div>
+      <div class="p-card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h4>Decisões sem indicadores confiáveis</h4>
+        <p>Sem relatórios claros, você não sabe quais produtos dão lucro nem quanto precisa vender para fechar no positivo.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FEATURES ===================== -->
+<section class="section" id="recursos">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow dot">Tudo em um só lugar</span>
+      <h2>Um sistema. Toda a operação do seu negócio.</h2>
+      <p>Do cadastro do produto ao resultado líquido no fim do mês — cada módulo conversa com o outro automaticamente.</p>
+    </div>
+    <div class="feat-grid">
+      <div class="f-card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg></div>
+        <h3>Dashboard financeiro</h3>
+        <p>Faturamento, lucro bruto, despesas e saldo em uma visão consolidada e atualizada em tempo real.</p>
+      </div>
+      <div class="f-card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7l-8-4-8 4 8 4 8-4z"/><path d="M4 12l8 4 8-4"/><path d="M4 17l8 4 8-4"/></svg></div>
+        <h3>Produtos e estoque</h3>
+        <p>Cadastro completo, custo, preço de venda e margem. Entradas e saídas atualizadas a cada venda, com alerta de estoque mínimo.</p>
+      </div>
+      <div class="f-card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l4 4v16H6z"/><path d="M9 12h6M9 16h4"/></svg></div>
+        <h3>Vendas integradas</h3>
+        <p>Registre vendas, parcelas e formas de pagamento. O estoque baixa, o recebível nasce e o faturamento atualiza sozinho.</p>
+      </div>
+      <div class="f-card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+        <h3>Despesas e custos</h3>
+        <p>Classifique gastos fixos, variáveis, recorrentes e parcelados. Saiba exatamente onde o dinheiro está sendo consumido.</p>
+      </div>
+      <div class="f-card reveal">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7"/><rect x="12" y="6" width="3" height="11"/><rect x="17" y="13" width="3" height="4"/></svg></div>
+        <h3>Fluxo de caixa</h3>
+        <p>Contas a pagar e receber, saldo disponível e previsão de caixa. Antecipe-se aos apertos antes que eles aconteçam.</p>
+      </div>
+      <div class="f-card featured reveal">
+        <span class="tag">Diferencial</span>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M8 12l2.5 2.5L16 9"/></svg></div>
+        <h3>Análise de rentabilidade</h3>
+        <p>Margem por produto, categoria e período. Identifique o que dá lucro de verdade — e o que está te fazendo perder dinheiro.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SHOWCASE / DIFERENCIAIS ===================== -->
+<section class="section showcase" id="diferenciais">
+  <div class="container">
+    <div class="showcase-grid">
+      <div class="reveal">
+        <span class="eyebrow" style="background:rgba(16,185,129,.15);color:var(--accent-2)">Inteligência financeira</span>
+        <h2 style="margin-top:18px">Os dados do seu negócio finalmente <span class="grad-text">conversam entre si</span>.</h2>
+        <p class="sub">O BusinessCore centraliza as regras de cálculo para que cada venda, custo e despesa reflita automaticamente no resultado — sem planilhas paralelas.</p>
+        <ul class="check-list">
+          <li>
+            <span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <div><b>Assistente com IA</b><span>Pergunte "qual produto deu mais lucro este mês?" e receba a resposta com a origem dos dados.</span></div>
+          </li>
+          <li>
+            <span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <div><b>Simulador de preços</b><span>Calcule o preço ideal considerando custo, impostos, taxas e a margem que você quer atingir.</span></div>
+          </li>
+          <li>
+            <span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <div><b>Alertas inteligentes</b><span>Estoque baixo, contas a vencer e produtos com margem negativa — avisado antes de virar problema.</span></div>
+          </li>
+          <li>
+            <span class="ck"><svg viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>
+            <div><b>Previsões de caixa</b><span>Projeções baseadas no seu histórico, sempre separadas dos resultados efetivamente registrados.</span></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="showcase-visual reveal">
+        <div class="sc-card">
+          <h5>Resultado do mês · Consolidado</h5>
+          <div class="sc-row"><span class="lbl"><i></i> Faturamento bruto</span><span class="val">R$ 84.320,00</span></div>
+          <div class="sc-row"><span class="lbl"><i class="o"></i> Custo dos produtos</span><span class="val">− R$ 41.280,00</span></div>
+          <div class="sc-row"><span class="lbl"><i class="o"></i> Despesas operacionais</span><span class="val">− R$ 19.440,00</span></div>
+          <div class="sc-row"><span class="lbl"><i class="g"></i> Impostos e taxas</span><span class="val">− R$ 4.870,00</span></div>
+          <div class="sc-total">
+            <span>Resultado líquido do período</span>
+            <b>R$ 18.730</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STATS ===================== -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat reveal"><b data-count="12400" data-suffix="+">0</b><span>empresas ativas</span></div>
+      <div class="stat reveal"><b data-count="38" data-prefix="+ " data-suffix="%">0</b><span>de clareza no lucro</span></div>
+      <div class="stat reveal"><b data-count="92" data-suffix="%">0</b><span>reduzem retrabalho</span></div>
+      <div class="stat reveal"><b data-count="4.9" data-suffix="/5">0</b><span>satisfação dos clientes</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== TESTIMONIALS ===================== -->
+<section class="section testi">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow dot">Quem já usa</span>
+      <h2>Negócios reais. Resultados reais.</h2>
+      <p>Mais clareza sobre o lucro, menos tempo perdido com controles paralelos.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="t-card reveal">
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+        </div>
+        <p>"Antes eu fechava o mês na planilha e nunca tinha certeza do lucro. Com o BusinessCore eu vejo em minutos quais produtos realmente valem a pena."</p>
+        <div class="t-author">
+          <div class="avatar" style="background:linear-gradient(135deg,#4F46E5,#7C3AED)">MR</div>
+          <div><b>Mariana Reis</b><span>Dona · Café Aurora</span></div>
+        </div>
+      </div>
+      <div class="t-card reveal">
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+        </div>
+        <p>"O estoque baixar sozinho depois da venda foi um divisor de águas. Acabou o retrabalho e as divergências entre o que vendi e o que tinha."</p>
+        <div class="t-author">
+          <div class="avatar" style="background:linear-gradient(135deg,#10B981,#059669)">TC</div>
+          <div><b>Thiago Costa</b><span>Sócio · Varejo+</span></div>
+        </div>
+      </div>
+      <div class="t-card reveal">
+        <div class="stars">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18 21l-6-4-6 4 1.5-7.5L2 9h7z"/></svg>
+        </div>
+        <p>"Os alertas de contas a vencer me salvaram de juros que eu nem sabia que estava pagando. Hoje eu durmo tranquilo sabendo o caixa de amanhã."</p>
+        <div class="t-author">
+          <div class="avatar" style="background:linear-gradient(135deg,#F59E0B,#D97706)">AL</div>
+          <div><b>Ana Lima</b><span>Gestora · Studio Prisma</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PRICING ===================== -->
+<section class="section" id="planos">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow dot">Planos</span>
+      <h2>Um preço justo para cada fase do seu negócio</h2>
+      <p>Comece grátis por 14 dias. Depois, escolha o plano que acompanha o seu crescimento.</p>
+    </div>
+
+    <div class="toggle-wrap reveal">
+      <span class="active" id="lblMonthly">Mensal</span>
+      <button class="switch" id="switch" aria-label="Alternar cobrança"></button>
+      <span id="lblAnnual">Anual</span>
+      <span class="save-badge">Economize 20%</span>
+    </div>
+
+    <div class="pricing-grid">
+      <!-- ESSENCIAL -->
+      <div class="plan reveal">
+        <h3>Essencial</h3>
+        <p class="desc">Para quem está saindo das planilhas e quer organizar o básico.</p>
+        <div class="price">
+          <span class="cur">R$</span>
+          <span class="num" data-monthly="89" data-annual="71">89</span>
+          <span class="per">/mês</span>
+        </div>
+        <div class="billed" data-monthly="Cobrado mensalmente" data-annual="Cobrado R$ 852/ano">Cobrado mensalmente</div>
+        <a href="#cta" class="btn btn-outline btn-block">Começar grátis</a>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> 1 empresa</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Produtos e estoque</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Registro de vendas</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Despesas e fluxo de caixa</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Dashboard básico</li>
+          <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg> Assistente com IA</li>
+        </ul>
+      </div>
+
+      <!-- PROFISSIONAL -->
+      <div class="plan pop reveal">
+        <span class="pop-badge">Mais escolhido</span>
+        <h3>Profissional</h3>
+        <p class="desc">Para negócios que precisam entender rentabilidade de verdade.</p>
+        <div class="price">
+          <span class="cur">R$</span>
+          <span class="num" data-monthly="179" data-annual="143">179</span>
+          <span class="per">/mês</span>
+        </div>
+        <div class="billed" data-monthly="Cobrado mensalmente" data-annual="Cobrado R$ 1.716/ano">Cobrado mensalmente</div>
+        <a href="#cta" class="btn btn-accent btn-block">Começar grátis</a>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Tudo do Essencial</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Análise de rentabilidade</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Relatórios e DRE</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Simulador de preços</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Alertas inteligentes</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Assistente com IA</li>
+        </ul>
+      </div>
+
+      <!-- ENTERPRISE -->
+      <div class="plan reveal">
+        <h3>Enterprise</h3>
+        <p class="desc">Para operações com múltiplas filiais e equipes.</p>
+        <div class="price">
+          <span class="cur">R$</span>
+          <span class="num" data-monthly="349" data-annual="279">349</span>
+          <span class="per">/mês</span>
+        </div>
+        <div class="billed" data-monthly="Cobrado mensalmente" data-annual="Cobrado R$ 3.348/ano">Cobrado mensalmente</div>
+        <a href="#cta" class="btn btn-outline btn-block">Falar com vendas</a>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Tudo do Profissional</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Múltiplas empresas e filiais</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Usuários e permissões avançadas</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Previsões financeiras</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Integrações e API</li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Suporte prioritário</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pricing-note reveal">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg>
+      Pagamento seguro · Cancele quando quiser · Dados protegidos e adequados à LGPD
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FAQ ===================== -->
+<section class="section faq" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow dot">Dúvidas frequentes</span>
+      <h2>Ainda tem perguntas?</h2>
+      <p>As respostas para o que mais perguntam antes de começar.</p>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item reveal">
+        <button class="faq-q">Preciso de conhecimento técnico para usar? <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><p>Não. O BusinessCore foi desenhado para gestores, não para analistas de TI. A configuração inicial leva cerca de 5 minutos e você já começa a cadastrar produtos e registrar vendas no primeiro dia.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Meus dados ficam seguros? <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><p>Sim. Usamos criptografia, controle de acesso por perfil, backups periódicos e isolamento total dos dados entre empresas. Toda a operação segue as diretrizes da LGPD.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Funciona para mais de uma empresa ou filial? <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><p>Sim. O plano Enterprise permite gerenciar múltiplas empresas e filiais com usuários e permissões independentes, mantendo cada operação isolada e consolidável.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Consigo migrar meus dados das planilhas? <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><p>Sim. Você pode importar produtos, clientes e fornecedores via planilha. Nosso time de suporte ajuda na migração nos planos Profissional e Enterprise.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">O que acontece quando o teste grátis termina? <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><p>Nada é cobrado automaticamente. Ao final dos 14 dias você escolhe o plano que faz sentido para o seu negócio. Se decidir não continuar, seus dados permanecem disponíveis para exportação por 30 dias.</p></div>
+      </div>
+      <div class="faq-item reveal">
+        <button class="faq-q">Posso cancelar a qualquer momento? <span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></span></button>
+        <div class="faq-a"><p>Sim. Não há fidelidade. Você pode cancelar, fazer upgrade ou downgrade diretamente no painel, quando quiser.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CTA ===================== -->
+<section class="cta" id="cta">
+  <div class="container">
+    <div class="cta-box reveal">
+      <h2>Descubra hoje quanto o seu negócio realmente lucra.</h2>
+      <p>Comece com 14 dias grátis. Configure em minutos e veja seus números finalmente fazerem sentido.</p>
+      <div class="cta-actions">
+        <a href="#" class="btn btn-accent btn-lg">
+          Começar teste grátis
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="#" class="btn btn-ghost btn-lg">Falar com um especialista</a>
+      </div>
+      <div class="cta-trust">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Sem cartão de crédito</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Cancele quando quiser</span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg> Suporte em português</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="logo">
+          <span class="logo-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+          </span>
+          BusinessCore
+        </div>
+        <p>Gestão integrada, inteligência financeira e decisões orientadas por dados para o seu negócio.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/></svg></a>
+          <a href="#" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 11v6M8 8v.01M12 17v-4a2 2 0 014 0v4"/></svg></a>
+          <a href="#" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3V9z" fill="#fff" stroke="none"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h5>Produto</h5>
+        <ul>
+          <li><a href="#recursos">Recursos</a></li>
+          <li><a href="#diferenciais">Inteligência financeira</a></li>
+          <li><a href="#planos">Planos</a></li>
+          <li><a href="#faq">Dúvidas</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Empresa</h5>
+        <ul>
+          <li><a href="#">Sobre nós</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Carreiras</a></li>
+          <li><a href="#">Contato</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Legal</h5>
+        <ul>
+          <li><a href="#">Termos de uso</a></li>
+          <li><a href="#">Política de privacidade</a></li>
+          <li><a href="#">LGPD</a></li>
+          <li><a href="#">Segurança</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2025 BusinessCore. Todos os direitos reservados.</span>
+      <div class="links">
+        <a href="#">Termos</a>
+        <a href="#">Privacidade</a>
+        <a href="#">Cookies</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ============ NAV SCROLL ============ */
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 30);
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  /* ============ MOBILE MENU ============ */
+  const burger = document.getElementById('burger');
+  const mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+  mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mobileMenu.classList.remove('open')));
+
+  /* ============ REVEAL ON SCROLL ============ */
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, {threshold: .12, rootMargin: '0px 0px -40px 0px'});
+  revealEls.forEach(el => io.observe(el));
+
+  /* ============ COUNTERS ============ */
+  const counters = document.querySelectorAll('[data-count]');
+  const animate = (el) => {
+    const target = parseFloat(el.dataset.count);
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix || '';
+    const decimals = (target % 1 !== 0) ? 1 : 0;
+    const duration = 1600;
+    const start = performance.now();
+    const step = (now) => {
+      const p = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      const val = target * eased;
+      el.textContent = prefix + (decimals ? val.toFixed(1) : Math.round(val).toLocaleString('pt-BR')) + suffix;
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  const cio = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { animate(e.target); cio.unobserve(e.target); }
+    });
+  }, {threshold: .6});
+  counters.forEach(c => cio.observe(c));
+
+  /* ============ PRICING TOGGLE ============ */
+  const sw = document.getElementById('switch');
+  const lblMonthly = document.getElementById('lblMonthly');
+  const lblAnnual = document.getElementById('lblAnnual');
+  const priceNums = document.querySelectorAll('.plan .num');
+  const billedEls = document.querySelectorAll('.plan .billed');
+
+  sw.addEventListener('click', () => {
+    const annual = sw.classList.toggle('on');
+    lblMonthly.classList.toggle('active', !annual);
+    lblAnnual.classList.toggle('active', annual);
+
+    priceNums.forEach(n => {
+      const val = annual ? n.dataset.annual : n.dataset.monthly;
+      n.textContent = val;
+      n.animate([{opacity:0, transform:'translateY(6px)'},{opacity:1, transform:'none'}], {duration:280, easing:'ease-out'});
+    });
+    billedEls.forEach(b => {
+      b.textContent = annual ? b.dataset.annual : b.dataset.monthly;
+    });
+  });
+
+  /* ============ FAQ ACCORDION ============ */
+  document.querySelectorAll('.faq-item').forEach(item => {
+    const q = item.querySelector('.faq-q');
+    const a = item.querySelector('.faq-a');
+    q.addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(o => {
+        o.classList.remove('open');
+        o.querySelector('.faq-a').style.maxHeight = null;
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        a.style.maxHeight = a.scrollHeight + 'px';
+      }
+    });
+  });
+
+  /* ============ SMOOTH ANCHOR OFFSET ============ */
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const id = link.getAttribute('href');
+      if (id.length > 1) {
+        const el = document.querySelector(id);
+        if (el) {
+          e.preventDefault();
+          const top = el.getBoundingClientRect().top + window.scrollY - 72;
+          window.scrollTo({top, behavior: 'smooth'});
+        }
+      }
+    });
+  });
+</script>
+</body>
+</html>

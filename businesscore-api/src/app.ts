@@ -1,0 +1,31 @@
+import express, { RequestHandler } from 'express';
+import { ah, auth, errorHandler, requireAuth, requireRole } from './shared/http';
+import { AuditLog } from './shared/models';
+import authRoutes from './modules/auth/auth.routes';
+import products from './modules/products/products.routes';
+import sales from './modules/sales/sales.routes';
+import expenses from './modules/expenses/expenses.routes';
+import reports from './modules/reports/reports.routes';
+import purchases from './modules/purchases/purchases.routes';
+import { customers, suppliers } from './modules/registry/registry.routes';
+export const app = express();
+app.use(express.json());
+// Perfis: staff vende e consulta; manager gerencia cadastros e finanças; owner administra equipe e auditoria.
+const mgr = requireRole('owner', 'manager');
+const writeByMgr: RequestHandler = (req, res, next) => (req.method === 'GET' ? next() : mgr(req, res, next));
+const audit: RequestHandler = (req, res, next) => {
+  if (req.method !== 'GET') res.on('finish', () => { const a = auth(req); const { password, ...body } = req.body || {};
+    AuditLog.create({ companyId: a.companyId, userId: a.userId, role: a.role, method: req.method, path: req.originalUrl, status: res.statusCode, body }).catch(() => {}); });
+  next();
+};
+app.get('/health', (_q, r) => { r.json({ ok: true }); });
+app.use('/api/auth', authRoutes);
+app.get('/api/audit', requireAuth, requireRole('owner'), ah(async (req, res) => res.json(await AuditLog.find({ companyId: auth(req).companyId }).sort('-createdAt').limit(200).lean())));
+app.use('/api/products', requireAuth, audit, writeByMgr, products);
+app.use('/api/sales', requireAuth, audit, sales);
+app.use('/api/expenses', requireAuth, audit, mgr, expenses);
+app.use('/api/purchases', requireAuth, audit, mgr, purchases);
+app.use('/api/customers', requireAuth, audit, writeByMgr, customers);
+app.use('/api/suppliers', requireAuth, audit, mgr, suppliers);
+app.use('/api/reports', requireAuth, mgr, reports);
+app.use(errorHandler);
